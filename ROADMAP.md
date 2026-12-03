@@ -65,6 +65,10 @@ Things that are ready to pick up or close to it.
 ## Put off
 
 - **CPU frequency scaling:** only if battery logs show idle drain is worth it.
+- **Cap settings broker connections:** `settingsd` starts a thread per
+  connection with no limit. Only `flip-settings` members can connect and each
+  connection times out after 10 s, but a manipulated agent could still open
+  many at once on 512 MB. Refuse past about 8 at a time.
 - **Number keys as wake sources:** only the power key and the lid wake the
   phone today.
 - **Powering off while plugged in:** this has crashed the phone into
