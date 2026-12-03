@@ -40,8 +40,15 @@ Things that are ready to pick up or close to it.
   agent gets neither directly. Decide alongside the agent harness.
 - **Phone agent harness.** The agent's own tool-based harness: tools, not
   code or a shell, running as user `phone`. Separate from the development
-  harness in `.claude/`. It talks to the model through the model broker
-  (`modeld`), and builds and prunes its own context.
+  harness in `.claude/`.
+- **Agent model test.** The agent starts on GLM-5.3-Flash with GLM-5.3 for
+  harder turns, both on Together AI (no training on prompts, zero data
+  retention by default). The cheap models have no trustworthy tool-use
+  benchmarks, so run 15–20 scripted phone tasks (a web lookup, a settings
+  change, a short spoken-style answer) against GLM-5.3-Flash, MiniMax M3.1
+  Flash and Nemotron 3.5 Super, logging tool-call correctness, tokens and cache
+  hits. Should cost under a dollar. Background: `reports/` from the Dec 2026
+  host comparison (not committed).
 - **Adding a trusted computer, step by step.** The phone is plugged into one
   computer at a time, so the `flip phone key` / `trust add` / `pin` sequence
   needs a clear walkthrough (which computer, which order, how the public key
@@ -69,6 +76,10 @@ Things that are ready to pick up or close to it.
 ## Put off
 
 - **CPU frequency scaling:** only if battery logs show idle drain is worth it.
+- **Cap settings broker connections:** `settingsd` starts a thread per
+  connection with no limit. Only `flip-settings` members can connect and each
+  connection times out after 10 s, but a manipulated agent could still open
+  many at once on 512 MB. Refuse past about 8 at a time.
 - **Number keys as wake sources:** only the power key and the lid wake the
   phone today.
 - **Powering off while plugged in:** this has crashed the phone into
